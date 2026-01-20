@@ -1,0 +1,330 @@
+basePath: /api
+definitions:
+  controllers.AuthRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  models.Feature:
+    properties:
+      amount:
+        type: string
+      icon:
+        type: string
+      id:
+        type: string
+      subtitle:
+        type: string
+      title:
+        type: string
+    type: object
+  models.Menu:
+    properties:
+      bgColor:
+        type: string
+      icon:
+        type: string
+      iconColor:
+        type: string
+      id:
+        type: string
+      route:
+        type: string
+      title:
+        type: string
+    type: object
+  models.Product:
+    properties:
+      category:
+        type: string
+      coin:
+        type: string
+      createdAt:
+        type: string
+      description:
+        type: string
+      diskon:
+        type: string
+      id:
+        type: string
+      image:
+        type: string
+      isFavorite:
+        type: boolean
+      isMall:
+        type: boolean
+      isOri:
+        type: boolean
+      price:
+        type: string
+      promo:
+        type: string
+      rating:
+        type: number
+      ratingCount:
+        type: integer
+      shipping:
+        type: string
+      shopDetail:
+        $ref: '#/definitions/models.Shop'
+      shopID:
+        type: integer
+      sold:
+        type: integer
+      status:
+        type: string
+      title:
+        type: string
+    type: object
+  models.Shop:
+    properties:
+      chatPercentage:
+        type: integer
+      location:
+        type: string
+      name:
+        type: string
+      productCount:
+        type: integer
+      rating:
+        type: number
+    type: object
+  models.User:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      password:
+        type: string
+      updated_at:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API backend Shopee Clone
+  title: Shopee Backend API
+  version: "1.0"
+paths:
+  /features:
+    get:
+      consumes:
+      - application/json
+      description: Ambil semua fitur Shopee
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Feature'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get all features
+      tags:
+      - Features
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: Login user ke Shopee
+      parameters:
+      - description: Login request
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/controllers.AuthRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Login user
+      tags:
+      - Auth
+  /menus:
+    get:
+      consumes:
+      - application/json
+      description: Ambil semua menu Shopee
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Menu'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get all menus
+      tags:
+      - Menus
+  /products:
+    get:
+      consumes:
+      - application/json
+      description: Ambil semua produk Shopee
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Product'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get all products
+      tags:
+      - Products
+    post:
+      consumes:
+      - application/json
+      description: Buat produk baru di Shopee
+      parameters:
+      - description: Product request
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/models.Product'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Product'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create a product
+      tags:
+      - Products
+  /products/search:
+    post:
+      consumes:
+      - application/json
+      description: Cari produk berdasarkan judul
+      parameters:
+      - description: Judul produk
+        in: query
+        name: title
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Product'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Search products by title
+      tags:
+      - Products
+  /register:
+    post:
+      consumes:
+      - application/json
+      description: Register user baru ke Shopee
+      parameters:
+      - description: Register request
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/controllers.AuthRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Register user
+      tags:
+      - Auth
+  /users:
+    get:
+      consumes:
+      - application/json
+      description: Ambil semua pengguna Shopee
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.User'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get all users
+      tags:
+      - Users
+swagger: "2.0"
