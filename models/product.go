@@ -20,6 +20,8 @@ type Product struct {
 	Shipping    string `json:"shipping"`
 	Promo       string `json:"promo"`
 	CreatedAt   string `json:"createdAt"`
+	Kota        string `json:"kota"`
+	Durasi      string `json:"durasi"`
 
 	Shop   Shop `gorm:"foreignKey:ShopID" json:"shopDetail"`
 	ShopID uint

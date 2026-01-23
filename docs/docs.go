@@ -415,6 +415,9 @@ const docTemplate = `{
                 "diskon": {
                     "type": "string"
                 },
+                "durasi": {
+                    "type": "string"
+                },
                 "id": {
                     "type": "string"
                 },
@@ -429,6 +432,9 @@ const docTemplate = `{
                 },
                 "isOri": {
                     "type": "boolean"
+                },
+                "kota": {
+                    "type": "string"
                 },
                 "price": {
                     "type": "string"

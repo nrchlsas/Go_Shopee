@@ -409,6 +409,9 @@
                 "diskon": {
                     "type": "string"
                 },
+                "durasi": {
+                    "type": "string"
+                },
                 "id": {
                     "type": "string"
                 },
@@ -423,6 +426,9 @@
                 },
                 "isOri": {
                     "type": "boolean"
+                },
+                "kota": {
+                    "type": "string"
                 },
                 "price": {
                     "type": "string"
